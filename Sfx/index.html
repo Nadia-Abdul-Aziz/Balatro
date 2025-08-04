@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nothing</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: white;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            position: relative;
+            transition: background-image 2s ease-in-out;
+        }
+
+        .background-image {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            opacity: 0;
+            transition: opacity 1s ease-in-out;
+            z-index: -1;
+        }
+
+        .warning-text {
+            font-size: 8rem;
+            font-weight: 900;
+            color: black;
+            text-transform: uppercase;
+            letter-spacing: 0.5rem;
+            margin-bottom: 100px;
+            text-align: center;
+            line-height: 0.9;
+            text-shadow: 2px 2px 4px rgba(255, 255, 255, 0.8);
+            z-index: 10;
+            position: relative;
+        }
+
+        .button {
+            background: url('button.png') no-repeat center center;
+            background-size: contain;
+            width: 120px;
+            height: 120px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            z-index: 10;
+            position: relative;
+        }
+
+        .button:hover {
+            transform: scale(1.05);
+        }
+
+        .button:active {
+            transform: scale(0.95);
+        }
+
+        .flash {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: white;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 9999;
+        }
+
+        .flash.active {
+            animation: flashEffect 0.3s ease-out;
+        }
+
+        @keyframes flashEffect {
+            0% {
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background-image" id="backgroundImage"></div>
+    <div class="warning-text">DO NOT<br>PRESS</div>
+    <button class="button" id="button"></button>
+    <div class="flash" id="flash"></div>
+
+    <script>
+        const button = document.getElementById('button');
+        const flash = document.getElementById('flash');
+        const backgroundImage = document.getElementById('backgroundImage');
+
+        const sounds = [
+            'MC_BossFirstSpawn.wav',
+            'MC_BossRespawn.wav',
+            'MC_Combat-001.wav',
+            'MC_Combat-002.wav',
+            'MC_Combat-003.wav',
+            'MC_Idle.wav',
+            'MC_Pain1.wav',
+            'MC_Pain2.wav',
+            'MC_Pain3.wav',
+            'MC_Pain4.wav',
+            'MC_Pain5.wav',
+            'MC_Pain6.wav',
+            'MC_Pain7.wav',
+            'MC_Respawn-001.wav',
+            'MC_Respawn-002.wav',
+            'MC_Respawn-003.wav',
+            'MC_Respawn-004.wav'
+        ];
+
+        button.addEventListener('click', function () {
+            // Flash effect
+            flash.classList.add('active');
+            setTimeout(() => flash.classList.remove('active'), 300);
+
+            // Play random sound
+            const randomSound = sounds[Math.floor(Math.random() * sounds.length)];
+            const audio = new Audio('sfx/' + randomSound);
+            audio.play().catch(e => console.log('Audio play failed:', e));
+
+            // Determine background image based on sound type
+            let bgImage = '';
+            if (randomSound.toLowerCase().includes('pain')) {
+                bgImage = 'bonk.png';
+            } else {
+                bgImage = 'balatro.jpg';
+            }
+
+            // Fade in background image
+            backgroundImage.style.backgroundImage = `url('${bgImage}')`;
+            backgroundImage.style.opacity = '0.7';
+
+            // Fade out background after 2 seconds
+            setTimeout(() => {
+                backgroundImage.style.opacity = '0';
+            }, 2000);
+
+            setTimeout(() => {
+                warningText.innerHTML = originalText;
+            }, 500);
+        });
+    </script>
+</body>
+
+</html>
